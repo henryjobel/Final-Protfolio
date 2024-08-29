@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Frontend Engineer and Web Designer, currently at Kora. Focused on interfaces and experiences, working remotely from Lagos, Nigeria.",
   generator: "Next.js",
-  applicationName: "Victor Williams",
+  applicationName: "Henry Joy Saha",
   keywords: [
     "freelance",
     "developer",
