@@ -17,28 +17,28 @@ export type reviewProps = {
 
 export const reviewDetails = [
   {
-    name: "Samuel Alex",
-    role: "Product Designer",
-    company: "Umoja Linn",
+    name: "Imtiaz Nayeem",
+    role: "Founder",
+    company: "Zipbox",
     profileImg: alex,
     testimonial:
-      "Victor is seriously one of the best frontend developers I've ever worked with. He's incredibly talented, super easy to work with, and always goes above and beyond.",
+      "Henry is seriously one of the best WordPress Developer I've ever worked with. He's incredibly talented, super easy to work with, and always goes above and beyond.",
   },
   {
-    name: "Jeremiah Oloyede",
-    role: "Founder",
-    company: "Crown Branding Agency",
+    name: "Aman ony",
+    role: "CEO",
+    company: "Anaya Tech Limited",
     profileImg: jerry,
     testimonial:
-      "Victor's work is truly outstanding, and I can't recommend him enough! He completely transformed our branding agency's website. Since launch, we've seen a significant jump in website traffic and, crucially, conversions.",
+      "Henry's work is truly outstanding, and I can't recommend him enough! He completely transformed our branding agency's website. Since launch, we've seen a significant jump in website traffic and, crucially, conversions.",
   },
   {
-    name: "Mauro Reis",
-    role: "CEO",
-    company: "Meuclone Digital",
+    name: "Noman H",
+    role: "Founder",
+    company: "Blue Flower Media",
     profileImg: mauro,
     testimonial:
-      "Outstanding professional, developed our startup's website and delivered it in a very short time and with high quality.",
+      "Henry has been a key part of our team at Blueflower Media. His expertise in MERN stack development consistently delivered high-quality, scalable solutions. He’s a reliable and skilled developer who adds great value to any project",
   },
   {
     name: "Umar Abdullahi",
