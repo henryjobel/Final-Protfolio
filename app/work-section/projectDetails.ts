@@ -40,7 +40,7 @@ export const devProjects = [
     technologies: ["React", "Next.js", "Prismic CMS"],
     github: "https://github.com/victorcodess/synthetix",
     demo: "https://synthetix-iota.vercel.app/",
-    image: require(".//../../public/projects/synthetix-flip.png"),
+    image: require(".//../../public/projects/synthetix.png"),
     available: true,
   },
   {
