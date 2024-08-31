@@ -13,7 +13,7 @@ const syne = Syne({
 export const metadata: Metadata = {
   title: "Henry Jobel — Web Developer",
   description:
-    "Frontend Engineer and Web Designer, currently at Kora. Focused on interfaces and experiences, working remotely from Lagos, Nigeria.",
+    "Frontend Engineer and Web Designer, currently at Anayatechbd. Focused on interfaces and experiences, working remotely from Dhaka,Bangladesh.",
   generator: "Next.js",
   applicationName: "Henry Joy Saha",
   keywords: [
@@ -39,15 +39,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Henry jobel — Frontend Engineer",
     description:
-      "Frontend Engineer and Web Designer, currently at Kora. Focused on interfaces and experiences, working remotely from Lagos, Nigeria.",
-    url: "https://www.victorwilliams.me/",
-    siteName: "www.victorwilliams.me",
+      "Frontend Engineer and Web Designer, currently at Anayatechbd. Focused on interfaces and experiences, working remotely from Dhaka,Bangladesh.",
+    url: "https://henryjobel.vercel.app",
+    siteName: "www.henryjobel.vercel.app",
     images: [
       {
-        url: "https://user-images.githubusercontent.com/84178696/228620835-e3cc5c9b-72fc-4f54-a628-407ef7b650f5.png",
+        url: "https://i.ibb.co/rxffGP8/henry-picture.png",
         width: 1200,
         height: 630,
-        alt: "Victor Williams — Frontend Engineer",
+        alt: "Henry Jobel",
       },
     ],
     locale: "en-US",
@@ -57,11 +57,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Henry Jobel — Frontend Engineer",
     description:
-      "Frontend Engineer and Web Designer, currently at Kora. Focused on interfaces and experiences, working remotely from Lagos, Nigeria.",
-    creator: "victorwill__",
+      "Frontend Engineer and Web Designer, currently at Anayatechbd. Focused on interfaces and experiences, working remotely from Dhaka,Bangladesh.",
+    creator: "Henry Jobel",
     creatorId: "1243720976552144897",
     images: [
-      "https://user-images.githubusercontent.com/84178696/228620835-e3cc5c9b-72fc-4f54-a628-407ef7b650f5.png",
+      "https://i.ibb.co/rxffGP8/henry-picture.png",
     ],
   },
   robots: {
