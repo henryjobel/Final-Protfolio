@@ -49,8 +49,8 @@ export const devProjects = [
     description:
       "A website built for a software startup and small business, to showcase their services and mark their online presence.",
     technologies: ["React", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/henryjobel/propellen",
-    demo: "https://propellent.vercel.app/",
+    github: "https://github.com/henryjobel/propellent",
+    demo: "https://propellent-37sbod3x5-henryjobels-projects.vercel.app",
     image: require(".//../../public/projects/propellent-new.png"),
     available: true,
   },
