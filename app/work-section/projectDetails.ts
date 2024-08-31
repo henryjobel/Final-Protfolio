@@ -60,7 +60,7 @@ export const devProjects = [
     description:
       "Flixify lets you seamlessly explore movies and TV series, add bookmarks, and search across all pages. It offers user authentication along with a theme switch.",
     technologies: ["PHP", "Laravel", "Mysql"],
-    github: "https://github.com/victorcodess/flixify",
+    github: "https://github.com/henryjobel",
     demo: "https://anayatechbd.com",
     image: require(".//../../public/projects/flixify.png"),
     available: true,
