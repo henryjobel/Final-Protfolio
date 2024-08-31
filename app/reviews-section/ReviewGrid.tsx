@@ -53,7 +53,7 @@ const Reviews = () => {
           amount: "some",
           once: true,
         }}
-        href="https://contra.com/victorwilliams"
+        href="https://contra.com/henryjobel?utm_campaign=social_sharing&utm_medium=independent_share&utm_source=copy_link"
         target="_blank"
         className="mt-10 mb-5 sm:mb-0 sm:mt-20"
       >
