@@ -34,7 +34,7 @@ export const devProjects = [
   },
   {
     id: 2,
-    name: "Synthetix",
+    name: "Ujjibon",
     description:
       "Built specifically for an AI startup, this website lets them present cutting-edge AI data processing solutions tailored to their customers' needs.",
     technologies: ["React", "Next.js", "Prismic CMS"],
@@ -56,12 +56,12 @@ export const devProjects = [
   },
   {
     id: 4,
-    name: "Flixify",
+    name: "Anayatechbd",
     description:
       "Flixify lets you seamlessly explore movies and TV series, add bookmarks, and search across all pages. It offers user authentication along with a theme switch.",
-    technologies: ["Next.js", "Typescript", "Prisma"],
+    technologies: ["PHP", "Laravel", "Mysql"],
     github: "https://github.com/victorcodess/flixify",
-    demo: "https://flixify.victorwilliams.me/",
+    demo: "https://anayatechbd.com",
     image: require(".//../../public/projects/flixify.png"),
     available: true,
   },
