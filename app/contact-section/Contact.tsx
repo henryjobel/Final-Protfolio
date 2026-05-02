@@ -11,30 +11,30 @@ import heartIcon from "../../public/heart icon.png";
 const Contact = () => {
   return (
     <motion.section
-      className="relative z-10 flex h-[85vh] w-full items-center justify-center overflow-hidden bg-[#0E1016] bg-cover bg-center py-16 md:h-[80vh] md:py-20 lg:h-[90vh] lg:pt-0 lg:pb-28 3xl:h-[50vh]"
+      className="portfolio-section relative z-10 flex min-h-[85vh] w-full items-center justify-center py-20 md:py-24 lg:min-h-[90vh] lg:py-28 3xl:min-h-[58vh]"
       id="contact"
       initial="initial"
       animate="animate"
     >
       <div className="mx-auto  flex w-[90%] flex-col items-center justify-center pt-10 md:pt-0">
         <div
-          className={`flex flex-col items-start justify-center ${monaSans.className} relative w-full sm:items-center lg:max-w-[1440px] `}
+          className={`flex flex-col items-start justify-center ${monaSans.className} relative w-full lg:max-w-[1200px] `}
         >
           <AnimatedWords2
             title={"Let's Talk"}
             style={
-              "flex max-w-[500px] flex-col items-start text-left text-[150px] font-extrabold uppercase leading-[0.9em] text-[#e4ded7] sm:max-w-full sm:flex-row sm:items-center sm:justify-center sm:text-center sm:text-[170px] md:text-[200px] lg:text-center lg:text-[270px] xl:text-[390px]"
+              "flex max-w-[1120px] flex-row flex-wrap items-start pr-5 text-left text-[clamp(58px,10vw,116px)] font-extrabold uppercase leading-[0.9em] text-[var(--pf-text)]"
             }
           />
           <Image
             src={heartIcon}
             alt="Heart Icon"
-            className="heartbeat md:-bottom-18 absolute -bottom-5 left-64 w-[120px] sm:-bottom-14 sm:left-[40%] md:left-[40%] md:w-[150px] lg:-bottom-16 lg:left-[42%] lg:w-[230px]"
+            className="heartbeat md:-bottom-18 absolute -bottom-5 left-56 w-[100px] sm:-bottom-14 sm:left-[40%] md:left-[40%] md:w-[140px] lg:-bottom-16 lg:left-[42%] lg:w-[210px]"
           />
         </div>
 
-        <div className="mt-20 flex w-full flex-col items-end justify-center gap-16 sm:mt-32 sm:gap-12 md:mt-40 md:flex-row md:items-start md:justify-between lg:mt-12 lg:max-w-[1440px]">
-          <div className=" flex w-[350px] max-w-[90%] flex-col items-end text-right text-[14px] font-semibold uppercase text-[#e4ded7] sm:w-[350px] sm:text-[14px] md:w-[310px] md:items-start md:text-left md:text-[16px] lg:w-[420px] lg:text-[16px]">
+        <div className="portfolio-surface mt-20 flex w-full flex-col items-end justify-center gap-12 rounded-lg p-5 sm:mt-28 sm:gap-12 md:mt-36 md:flex-row md:items-start md:justify-between md:p-7 lg:mt-12 lg:max-w-[1200px]">
+          <div className=" flex w-[350px] max-w-[90%] flex-col items-end text-right text-[14px] font-semibold uppercase text-[var(--pf-text)] sm:w-[350px] sm:text-[14px] md:w-[360px] md:items-start md:text-left md:text-[16px] lg:w-[460px] lg:text-[16px]">
             <AnimatedBody
               text={
                 "Got a question, proposal, project, or want to work together on something?"
@@ -75,7 +75,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="flex gap-10 text-[16px] font-bold text-[#e4ded7]  sm:gap-14 sm:text-[24px] md:gap-10 md:text-[16px] lg:gap-20 lg:text-[28px]">
+          <div className="flex flex-wrap justify-end gap-6 text-[16px] font-bold text-[var(--pf-text)] sm:gap-10 sm:text-[24px] md:gap-8 md:text-[16px] lg:gap-12 lg:text-[24px]">
             <Link
               href="https://github.com/henryjobel"
               target="_blank"
@@ -84,7 +84,7 @@ const Contact = () => {
               <AnimatedTitle
                 text={"GH"}
                 className={
-                  "text-[16px] font-bold text-[#e4ded7] sm:text-[20px] md:text-[16px] lg:text-[28px]"
+                  "text-[16px] font-bold text-[var(--pf-text)] sm:text-[20px] md:text-[16px] lg:text-[24px]"
                 }
                 wordSpace={"mr-[0.25em]"}
                 charSpace={"mr-[0.01em]"}
@@ -98,7 +98,7 @@ const Contact = () => {
               <AnimatedTitle
                 text={"LN"}
                 className={
-                  "text-[16px] font-bold text-[#e4ded7] sm:text-[20px] md:text-[16px] lg:text-[28px]"
+                  "text-[16px] font-bold text-[var(--pf-text)] sm:text-[20px] md:text-[16px] lg:text-[24px]"
                 }
                 wordSpace={"mr-[0.25em]"}
                 charSpace={"mr-[0.01em]"}
@@ -112,7 +112,7 @@ const Contact = () => {
               <AnimatedTitle
                 text={"TW"}
                 className={
-                  "text-[16px] font-bold text-[#e4ded7] sm:text-[20px] md:text-[16px] lg:text-[28px]"
+                  "text-[16px] font-bold text-[var(--pf-text)] sm:text-[20px] md:text-[16px] lg:text-[24px]"
                 }
                 wordSpace={"mr-[0.25em]"}
                 charSpace={"mr-[0.01em]"}
@@ -126,7 +126,7 @@ const Contact = () => {
               <AnimatedTitle
                 text={"IG"}
                 className={
-                  "text-[16px] font-bold text-[#e4ded7] sm:text-[20px] md:text-[16px] lg:text-[28px]"
+                  "text-[16px] font-bold text-[var(--pf-text)] sm:text-[20px] md:text-[16px] lg:text-[24px]"
                 }
                 wordSpace={"mr-[0.25em]"}
                 charSpace={"mr-[0.01em]"}
@@ -140,7 +140,7 @@ const Contact = () => {
               <AnimatedTitle
                 text={"HN"}
                 className={
-                  "text-[16px] font-bold text-[#e4ded7] sm:text-[20px] md:text-[16px] lg:text-[28px]"
+                  "text-[16px] font-bold text-[var(--pf-text)] sm:text-[20px] md:text-[16px] lg:text-[24px]"
                 }
                 wordSpace={"mr-[0.25em]"}
                 charSpace={"mr-[0.01em]"}

@@ -37,3 +37,128 @@ body {
 body {
   overflow-y: hidden;
 }
+
+.portfolio-theme {
+  --pf-bg: #0e1016;
+  --pf-bg-soft: #12151c;
+  --pf-surface: #171b24;
+  --pf-surface-strong: #202530;
+  --pf-text: #e4ded7;
+  --pf-muted: #96989f;
+  --pf-line: rgba(228, 222, 215, 0.14);
+  --pf-accent: #e4ded7;
+  --pf-chip: rgba(228, 222, 215, 0.06);
+  background-color: var(--pf-bg);
+  color: var(--pf-text);
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+.portfolio-theme[data-portfolio-theme="day"] {
+  --pf-bg: #f4f1eb;
+  --pf-bg-soft: #ebe6dd;
+  --pf-surface: #ffffff;
+  --pf-surface-strong: #e7e0d5;
+  --pf-text: #141414;
+  --pf-muted: #68635b;
+  --pf-line: rgba(20, 20, 20, 0.13);
+  --pf-accent: #141414;
+  --pf-chip: rgba(20, 20, 20, 0.05);
+}
+
+.portfolio-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--pf-bg);
+  border-top: 1px solid var(--pf-line);
+}
+
+.project-stack-section {
+  overflow: visible;
+}
+
+.portfolio-kicker {
+  color: var(--pf-accent);
+}
+
+.portfolio-text {
+  color: var(--pf-text);
+}
+
+.portfolio-muted {
+  color: var(--pf-muted);
+}
+
+.portfolio-surface {
+  border: 1px solid var(--pf-line);
+  background: var(--pf-surface);
+  box-shadow: none;
+}
+
+.portfolio-theme[data-portfolio-theme="day"] .portfolio-surface {
+  box-shadow: none;
+}
+
+.portfolio-chip {
+  border: 1px solid var(--pf-line);
+  background: var(--pf-chip);
+  color: var(--pf-text);
+}
+
+.project-stack-card {
+  background: var(--pf-surface);
+}
+
+.project-stack-card::after {
+  display: none;
+}
+
+.project-stack-media {
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.22));
+}
+
+.tech-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--pf-line);
+  background: var(--pf-bg-soft);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 28s linear infinite;
+}
+
+.tech-marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+
+.tech-marquee-item {
+  display: flex;
+  min-width: 190px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-right: 1px solid var(--pf-line);
+  padding: 26px 30px;
+  color: var(--pf-text);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tech-marquee-item svg {
+  height: 24px;
+  width: 24px;
+}
+
+@keyframes tech-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

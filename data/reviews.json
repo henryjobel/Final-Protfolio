@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "name": "Imtiaz Nayeem",
+    "role": "Founder",
+    "company": "Zipbox",
+    "profileImg": "/samuel.avif",
+    "testimonial": "Henry is seriously one of the best WordPress Developer I've ever worked with. He's incredibly talented, super easy to work with, and always goes above and beyond."
+  },
+  {
+    "id": "2",
+    "name": "Aman ony",
+    "role": "CEO",
+    "company": "Anaya Tech Limited",
+    "profileImg": "/jerry.avif",
+    "testimonial": "Henry's work is truly outstanding, and I can't recommend him enough! He completely transformed our branding agency's website. Since launch, we've seen a significant jump in website traffic and, crucially, conversions."
+  },
+  {
+    "id": "3",
+    "name": "Noman H",
+    "role": "Founder",
+    "company": "Blue Flower Media",
+    "profileImg": "/mauro.jpeg",
+    "testimonial": "Henry has been a key part of our team at Blueflower Media. His expertise in MERN stack development consistently delivered high-quality, scalable solutions. He's a reliable and skilled developer who adds great value to any project"
+  },
+  {
+    "id": "4",
+    "name": "Umar Abdullahi",
+    "role": "Head of Engineering",
+    "company": "Mono",
+    "profileImg": "/umar.jpeg",
+    "testimonial": "Henry is hardworking and has great sense of ownership. He was able to contribute in engineering excellent user interfaces and user experiences at Mono. I'm confident he will be a great asset to any engineering team."
+  },
+  {
+    "id": "5",
+    "name": "Olamide Sholanke",
+    "role": "Senior Frontend Engineer",
+    "company": "Mono",
+    "profileImg": "/olamide.jpeg",
+    "testimonial": "I had the pleasure of working with Victor on a frontend development project at Mono, and I highly recommend him. He consistently delivered high-quality code, and brought a proactive and creative approach to problem-solving."
+  },
+  {
+    "id": "6",
+    "name": "Alan Franciskovic",
+    "role": "Sales Specialist",
+    "company": "Croatia Osiguranje d.d",
+    "profileImg": "/alan.jpeg",
+    "testimonial": "Very talented and amazing freelancer. Very easy to communicate with, pleasure to work with. Outstanding attention to detail, and works as fast as possible while also delivering amazing work."
+  }
+]

@@ -1,12 +1,26 @@
-import { blogProps } from "./blogDetails";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import "../globals.css";
 
-const BlogCard = ({ title, image, url, date, available, index }: blogProps) => {
+type BlogCardProps = {
+  title: string;
+  image: string;
+  url: string;
+  date: string;
+  available: boolean;
+  index: number;
+};
+
+const BlogCard = ({
+  title,
+  image,
+  url,
+  date,
+  available,
+  index,
+}: BlogCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -19,42 +33,39 @@ const BlogCard = ({ title, image, url, date, available, index }: blogProps) => {
           ease: [0.44, 0, 0.22, 0.99],
         },
       }}
-      viewport={{
-        amount: "some",
-        once: true,
-      }}
-      className="relative flex h-[430px] w-[100%] max-w-[400px] flex-col items-center justify-start rounded-2xl bg-[#212531]"
+      viewport={{ amount: "some", once: true }}
+      className="portfolio-surface group relative flex h-[430px] w-full flex-col items-center justify-start rounded-lg p-4 transition duration-300 hover:-translate-y-1"
     >
-      <div className="mt-4 h-[100%] w-[90%] lg:mt-5 lg:w-[92%]">
-        <div className="h-[60%] w-full md:h-[56%]">
-          <Image
+      <div className="h-full w-full">
+        <div className="h-[58%] w-full overflow-hidden rounded-md">
+          <img
             src={image}
             alt={title}
-            width={1600}
-            height={840}
-            className="h-full w-full rounded-lg bg-contain bg-center object-cover"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         </div>
-
-        <h3 className="mt-3 break-all uppercase leading-[1em] tracking-tight line-clamp-2">
+        <p className="portfolio-kicker mt-5 text-[11px] font-bold uppercase tracking-[0.18em]">
+          {available ? date : "Coming Soon"}
+        </p>
+        <h3 className="portfolio-text mt-3 text-[28px] uppercase leading-[0.95em] line-clamp-3">
           {title}
         </h3>
       </div>
 
-      <div className="absolute bottom-0 mb-5 flex w-[90%] items-center justify-between text-[14px] font-bold text-[#95979D]">
+      <div className="absolute bottom-5 left-4 right-4 flex items-center justify-between text-[14px] font-bold">
         {available ? (
           <>
-            {" "}
-            <p>{date}</p>{" "}
+            <p className="portfolio-muted uppercase tracking-[0.12em]">
+              Read article
+            </p>
             <Link
               href={url}
-              target="_blank"
               className="rounded-full"
               aria-label="Open Blog Post"
             >
               <FontAwesomeIcon
                 icon={faArrowRight}
-                className=" w-[16px] rounded-full bg-[#0E1016] p-3 text-[16px] text-[#fff] md:w-[20px] md:text-[20px] lg:w-[18px] lg:p-4 lg:text-[18px]"
+                className="w-[18px] rounded-full bg-[var(--pf-text)] p-3 text-[18px] text-[var(--pf-bg)] transition group-hover:translate-x-1 md:w-[20px] md:text-[20px]"
                 data-blobity
                 data-blobity-radius="30"
                 data-blobity-offset-x="4"
@@ -65,8 +76,9 @@ const BlogCard = ({ title, image, url, date, available, index }: blogProps) => {
           </>
         ) : (
           <>
-            <p>Coming soon</p>
-            <div className="mb-10 md:mb-14"></div>
+            <p className="portfolio-muted uppercase tracking-[0.12em]">
+              Drafting
+            </p>
           </>
         )}
       </div>

@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "name": "HENRY JOBELS",
+    "tagline": "Frontend Engineer and Web Designer, prev at Anaya Tech Limited, currently available for work.",
+    "taglineRight": "Focused on interfaces and experiences, working remotely from Dhaka, Bangladesh.",
+    "bookingUrl": "https://cal.com/henryjobel/30min",
+    "github": "https://github.com/jobelhenry",
+    "linkedin": "https://www.linkedin.com/in/henryjoy",
+    "twitter": "https://twitter.com/jobelhenry__",
+    "contra": "https://contra.com/henryjobel"
+  },
+  "about": {
+    "title": "I MAKE BRANDS BEAUTIFUL, WEBSITES POWERFUL AND CONTENT CAPTIVATING.",
+    "bio1": "I specialize in crafting high-converting landing pages and websites for SaaS, Web3 & AI startups. I'm passionate about building software that makes a difference.",
+    "bio2": "Whether I'm designing a sleek user interface or coding a complex application, I'm always striving to create something unique and innovative.",
+    "bio3": "Beyond my work as a frontend developer, I'm an active leader in tech communities on campus.",
+    "bio4": "When I'm not coding, you can find me binge-watching anime, hanging out with friends, cheering on Manchester United, or discovering new music.",
+    "frontendTools": "JavaScript (ES6+), React, Next.js, TypeScript, Prismic CMS, Redux, Redux Toolkit, HTML5, Git/GitHub, NextAuth, Formik, WordPress, PHP.",
+    "uiLibraries": "CSS3/SCSS/SASS, Tailwind CSS, Material UI, Framer Motion, GSAP, Bootstrap, Chart.js, Aceternity UI.",
+    "designTools": "Figma, FigJam, Elementor, WPBakery, DIVI"
+  },
+  "contact": {
+    "email": "henryjoy15@gmail.com"
+  }
+}
