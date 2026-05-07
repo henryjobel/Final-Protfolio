@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { createSupabaseClient } from "./supabase";
 
 // Projects
 export type Project = {
@@ -14,6 +14,7 @@ export type Project = {
 };
 
 export async function getProjects(): Promise<Project[]> {
+  const supabase = createSupabaseClient();
   const { data, error } = await supabase
     .from("projects")
     .select("*")
@@ -33,11 +34,10 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function saveProjects(projects: Project[]): Promise<void> {
-  // Used only for bulk overwrites (not needed in normal CRUD flow)
-  const { error } = await supabase.from("projects").upsert(
-    projects.map((p) => ({ ...p })),
-    { onConflict: "id" }
-  );
+  const supabase = createSupabaseClient();
+  const { error } = await supabase
+    .from("projects")
+    .upsert(projects.map((p) => ({ ...p })), { onConflict: "id" });
   if (error) throw new Error(error.message);
 }
 
@@ -56,6 +56,7 @@ export type Blog = {
 };
 
 export async function getBlogs(): Promise<Blog[]> {
+  const supabase = createSupabaseClient();
   const { data, error } = await supabase
     .from("blogs")
     .select("*")
@@ -76,6 +77,7 @@ export async function getBlogs(): Promise<Blog[]> {
 }
 
 export async function saveBlogs(blogs: Blog[]): Promise<void> {
+  const supabase = createSupabaseClient();
   const { error } = await supabase.from("blogs").upsert(
     blogs.map((b) => ({
       id: b.id,
@@ -105,6 +107,7 @@ export type Review = {
 };
 
 export async function getReviews(): Promise<Review[]> {
+  const supabase = createSupabaseClient();
   const { data, error } = await supabase
     .from("reviews")
     .select("*")
@@ -121,6 +124,7 @@ export async function getReviews(): Promise<Review[]> {
 }
 
 export async function saveReviews(reviews: Review[]): Promise<void> {
+  const supabase = createSupabaseClient();
   const { error } = await supabase.from("reviews").upsert(
     reviews.map((r) => ({
       id: r.id,
@@ -163,6 +167,7 @@ export type Settings = {
 };
 
 export async function getSettings(): Promise<Settings> {
+  const supabase = createSupabaseClient();
   const { data, error } = await supabase
     .from("settings")
     .select("data")
@@ -173,6 +178,7 @@ export async function getSettings(): Promise<Settings> {
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
+  const supabase = createSupabaseClient();
   const { error } = await supabase
     .from("settings")
     .upsert({ id: 1, data: settings }, { onConflict: "id" });
