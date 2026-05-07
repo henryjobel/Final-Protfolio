@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getBlogs } from "@/lib/db";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Blog — Henry Jobel",
   description: "Articles and thoughts on frontend development, design, and technology.",
