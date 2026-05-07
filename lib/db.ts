@@ -1,18 +1,4 @@
-import fs from "fs/promises";
-import path from "path";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-
-async function readJSON<T>(filename: string): Promise<T> {
-  const filePath = path.join(DATA_DIR, filename);
-  const content = await fs.readFile(filePath, "utf-8");
-  return JSON.parse(content);
-}
-
-async function writeJSON<T>(filename: string, data: T): Promise<void> {
-  const filePath = path.join(DATA_DIR, filename);
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf-8");
-}
+import { supabase } from "./supabase";
 
 // Projects
 export type Project = {
@@ -28,11 +14,31 @@ export type Project = {
 };
 
 export async function getProjects(): Promise<Project[]> {
-  return readJSON<Project[]>("projects.json");
+  const { data, error } = await supabase
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    technologies: row.technologies ?? [],
+    github: row.github ?? "",
+    demo: row.demo ?? "",
+    image: row.image ?? "",
+    available: row.available ?? true,
+    type: row.type ?? "dev",
+  }));
 }
 
 export async function saveProjects(projects: Project[]): Promise<void> {
-  return writeJSON("projects.json", projects);
+  // Used only for bulk overwrites (not needed in normal CRUD flow)
+  const { error } = await supabase.from("projects").upsert(
+    projects.map((p) => ({ ...p })),
+    { onConflict: "id" }
+  );
+  if (error) throw new Error(error.message);
 }
 
 // Blogs
@@ -50,11 +56,42 @@ export type Blog = {
 };
 
 export async function getBlogs(): Promise<Blog[]> {
-  return readJSON<Blog[]>("blogs.json");
+  const { data, error } = await supabase
+    .from("blogs")
+    .select("*")
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    excerpt: row.excerpt ?? "",
+    content: row.content ?? "",
+    image: row.image ?? "",
+    date: row.date ?? "",
+    tags: row.tags ?? [],
+    available: row.available ?? true,
+    createdAt: row.created_at ?? "",
+  }));
 }
 
 export async function saveBlogs(blogs: Blog[]): Promise<void> {
-  return writeJSON("blogs.json", blogs);
+  const { error } = await supabase.from("blogs").upsert(
+    blogs.map((b) => ({
+      id: b.id,
+      slug: b.slug,
+      title: b.title,
+      excerpt: b.excerpt,
+      content: b.content,
+      image: b.image,
+      date: b.date,
+      tags: b.tags,
+      available: b.available,
+      created_at: b.createdAt,
+    })),
+    { onConflict: "id" }
+  );
+  if (error) throw new Error(error.message);
 }
 
 // Reviews
@@ -68,11 +105,34 @@ export type Review = {
 };
 
 export async function getReviews(): Promise<Review[]> {
-  return readJSON<Review[]>("reviews.json");
+  const { data, error } = await supabase
+    .from("reviews")
+    .select("*")
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    name: row.name,
+    role: row.role ?? "",
+    company: row.company ?? "",
+    profileImg: row.profile_img ?? "",
+    testimonial: row.testimonial ?? "",
+  }));
 }
 
 export async function saveReviews(reviews: Review[]): Promise<void> {
-  return writeJSON("reviews.json", reviews);
+  const { error } = await supabase.from("reviews").upsert(
+    reviews.map((r) => ({
+      id: r.id,
+      name: r.name,
+      role: r.role,
+      company: r.company,
+      profile_img: r.profileImg,
+      testimonial: r.testimonial,
+    })),
+    { onConflict: "id" }
+  );
+  if (error) throw new Error(error.message);
 }
 
 // Settings
@@ -103,9 +163,18 @@ export type Settings = {
 };
 
 export async function getSettings(): Promise<Settings> {
-  return readJSON<Settings>("settings.json");
+  const { data, error } = await supabase
+    .from("settings")
+    .select("data")
+    .eq("id", 1)
+    .single();
+  if (error) throw new Error(error.message);
+  return data.data as Settings;
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  return writeJSON("settings.json", settings);
+  const { error } = await supabase
+    .from("settings")
+    .upsert({ id: 1, data: settings }, { onConflict: "id" });
+  if (error) throw new Error(error.message);
 }

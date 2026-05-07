@@ -13,6 +13,7 @@
     "@fortawesome/free-brands-svg-icons": "^6.3.0",
     "@fortawesome/free-solid-svg-icons": "^6.3.0",
     "@fortawesome/react-fontawesome": "^0.2.0",
+    "@supabase/supabase-js": "^2.105.3",
     "@tailwindcss/line-clamp": "^0.4.2",
     "@types/cookie": "^1.0.0",
     "@types/formidable": "^3.5.1",
