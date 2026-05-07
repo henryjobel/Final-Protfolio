@@ -7,7 +7,7 @@ il
 ## Tech Stack
 
 **Client:** React, Next.js, TypeScript, TailwindCSS, Framer Motion, GSAP.
-  ,,bjn
+  ,,bjnb
 **Hosting:** Vercel.
 
 ## Screenshots & Demo
