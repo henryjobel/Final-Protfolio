@@ -164,6 +164,14 @@ export type Settings = {
   contact: {
     email: string;
   };
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string;
+    ogImage: string;
+    googleAnalyticsId: string;
+    googleVerification: string;
+  };
 };
 
 export async function getSettings(): Promise<Settings> {

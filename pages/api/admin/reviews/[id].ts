@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
-import { getReviews, saveReviews } from "@/lib/db";
+import { createSupabaseClient } from "@/lib/supabase";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -8,28 +8,35 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   const { id } = req.query as { id: string };
+  const supabase = createSupabaseClient();
 
   if (req.method === "GET") {
-    const reviews = await getReviews();
-    const review = reviews.find((r) => r.id === id);
-    if (!review) return res.status(404).json({ error: "Not found" });
-    return res.json(review);
+    const { data, error } = await supabase.from("reviews").select("*").eq("id", id).single();
+    if (error) return res.status(404).json({ error: "Not found" });
+    return res.json({ ...data, profileImg: data.profile_img });
   }
 
   if (req.method === "PUT") {
-    const reviews = await getReviews();
-    const index = reviews.findIndex((r) => r.id === id);
-    if (index === -1) return res.status(404).json({ error: "Not found" });
-    reviews[index] = { ...reviews[index], ...req.body, id };
-    await saveReviews(reviews);
-    return res.json(reviews[index]);
+    const body = req.body;
+    const { data, error } = await supabase
+      .from("reviews")
+      .update({
+        name: body.name,
+        role: body.role,
+        company: body.company,
+        profile_img: body.profileImg,
+        testimonial: body.testimonial,
+      })
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) return res.status(500).json({ error: error.message });
+    return res.json({ ...data, profileImg: data.profile_img });
   }
 
   if (req.method === "DELETE") {
-    const reviews = await getReviews();
-    const filtered = reviews.filter((r) => r.id !== id);
-    if (filtered.length === reviews.length) return res.status(404).json({ error: "Not found" });
-    await saveReviews(filtered);
+    const { error } = await supabase.from("reviews").delete().eq("id", id);
+    if (error) return res.status(500).json({ error: error.message });
     return res.json({ success: true });
   }
 

@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
-import { getProjects, saveProjects, Project } from "@/lib/db";
+import { getProjects } from "@/lib/db";
+import { createSupabaseClient } from "@/lib/supabase";
 import { v4 as uuidv4 } from "uuid";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -15,12 +16,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   if (req.method === "POST") {
     const body = req.body;
-    const projects = await getProjects();
+    const supabase = createSupabaseClient();
 
-    const newProject: Project = {
+    const newProject = {
       id: uuidv4(),
       name: body.name,
-      description: body.description,
+      description: body.description || "",
       technologies: body.technologies || [],
       github: body.github || "",
       demo: body.demo || "",
@@ -29,9 +30,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       type: body.type || "dev",
     };
 
-    projects.push(newProject);
-    await saveProjects(projects);
-    return res.status(201).json(newProject);
+    const { data, error } = await supabase
+      .from("projects")
+      .insert(newProject)
+      .select()
+      .single();
+
+    if (error) return res.status(500).json({ error: error.message });
+    return res.status(201).json(data);
   }
 
   return res.status(405).end();

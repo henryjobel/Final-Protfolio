@@ -22,9 +22,24 @@ type Settings = {
     uiLibraries: string;
     designTools: string;
   };
-  contact: {
-    email: string;
+  contact: { email: string };
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string;
+    ogImage: string;
+    googleAnalyticsId: string;
+    googleVerification: string;
   };
+};
+
+const defaultSeo = {
+  metaTitle: "",
+  metaDescription: "",
+  keywords: "",
+  ogImage: "",
+  googleAnalyticsId: "",
+  googleVerification: "",
 };
 
 export default function AdminSettings() {
@@ -32,13 +47,13 @@ export default function AdminSettings() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"hero" | "about" | "contact">("hero");
+  const [activeTab, setActiveTab] = useState<"hero" | "about" | "contact" | "seo">("hero");
 
   useEffect(() => {
     fetch("/api/admin/settings")
       .then((r) => r.json())
       .then((data) => {
-        setSettings(data);
+        setSettings({ ...data, seo: { ...defaultSeo, ...(data.seo ?? {}) } });
         setLoading(false);
       });
   }, []);
@@ -62,11 +77,13 @@ export default function AdminSettings() {
 
   const inputClass = "w-full bg-[#0E1016] border border-[#2a2d3a] rounded-lg px-4 py-3 text-[#e4ded7] placeholder-[#e4ded7]/30 focus:outline-none focus:border-[#e4ded7]/40 transition text-sm";
   const labelClass = "block text-sm font-medium text-[#e4ded7]/70 mb-2";
+  const hintClass = "text-xs text-[#e4ded7]/30 mt-1";
 
   const tabs = [
-    { id: "hero" as const, label: "Hero Section" },
-    { id: "about" as const, label: "About Section" },
+    { id: "hero" as const, label: "Hero" },
+    { id: "about" as const, label: "About" },
     { id: "contact" as const, label: "Contact" },
+    { id: "seo" as const, label: "SEO & Analytics" },
   ];
 
   return (
@@ -85,8 +102,7 @@ export default function AdminSettings() {
         </button>
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-1 bg-[#1a1d27] border border-[#2a2d3a] rounded-xl p-1 mb-8 w-fit">
+      <div className="flex gap-1 bg-[#1a1d27] border border-[#2a2d3a] rounded-xl p-1 mb-8 w-fit flex-wrap">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -106,38 +122,20 @@ export default function AdminSettings() {
         {activeTab === "hero" && (
           <>
             <div>
-              <label className={labelClass}>Your Name (displayed in hero)</label>
-              <input
-                value={settings.hero.name}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, name: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <label className={labelClass}>Your Name</label>
+              <input value={settings.hero.name} onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, name: e.target.value } }) : s)} className={inputClass} />
             </div>
             <div>
-              <label className={labelClass}>Tagline (left side)</label>
-              <textarea
-                rows={2}
-                value={settings.hero.tagline}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, tagline: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <label className={labelClass}>Tagline (left)</label>
+              <textarea rows={2} value={settings.hero.tagline} onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, tagline: e.target.value } }) : s)} className={inputClass} />
             </div>
             <div>
-              <label className={labelClass}>Tagline (right side)</label>
-              <textarea
-                rows={2}
-                value={settings.hero.taglineRight}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, taglineRight: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <label className={labelClass}>Tagline (right)</label>
+              <textarea rows={2} value={settings.hero.taglineRight} onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, taglineRight: e.target.value } }) : s)} className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>Book a Call URL</label>
-              <input
-                value={settings.hero.bookingUrl}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, bookingUrl: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <input value={settings.hero.bookingUrl} onChange={(e) => setSettings((s) => s ? ({ ...s, hero: { ...s.hero, bookingUrl: e.target.value } }) : s)} className={inputClass} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -164,49 +162,25 @@ export default function AdminSettings() {
           <>
             <div>
               <label className={labelClass}>About Section Title</label>
-              <textarea
-                rows={2}
-                value={settings.about.title}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, title: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <textarea rows={2} value={settings.about.title} onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, title: e.target.value } }) : s)} className={inputClass} />
             </div>
             {[1, 2, 3, 4].map((n) => (
               <div key={n}>
                 <label className={labelClass}>Bio Paragraph {n}</label>
-                <textarea
-                  rows={3}
-                  value={(settings.about as any)[`bio${n}`]}
-                  onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, [`bio${n}`]: e.target.value } }) : s)}
-                  className={inputClass}
-                />
+                <textarea rows={3} value={(settings.about as any)[`bio${n}`]} onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, [`bio${n}`]: e.target.value } }) : s)} className={inputClass} />
               </div>
             ))}
             <div>
               <label className={labelClass}>Frontend Tools</label>
-              <textarea
-                rows={2}
-                value={settings.about.frontendTools}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, frontendTools: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <textarea rows={2} value={settings.about.frontendTools} onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, frontendTools: e.target.value } }) : s)} className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>UI Libraries</label>
-              <textarea
-                rows={2}
-                value={settings.about.uiLibraries}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, uiLibraries: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <textarea rows={2} value={settings.about.uiLibraries} onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, uiLibraries: e.target.value } }) : s)} className={inputClass} />
             </div>
             <div>
               <label className={labelClass}>Design Tools</label>
-              <input
-                value={settings.about.designTools}
-                onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, designTools: e.target.value } }) : s)}
-                className={inputClass}
-              />
+              <input value={settings.about.designTools} onChange={(e) => setSettings((s) => s ? ({ ...s, about: { ...s.about, designTools: e.target.value } }) : s)} className={inputClass} />
             </div>
           </>
         )}
@@ -214,13 +188,84 @@ export default function AdminSettings() {
         {activeTab === "contact" && (
           <div>
             <label className={labelClass}>Contact Email</label>
-            <input
-              type="email"
-              value={settings.contact.email}
-              onChange={(e) => setSettings((s) => s ? ({ ...s, contact: { ...s.contact, email: e.target.value } }) : s)}
-              className={inputClass}
-            />
+            <input type="email" value={settings.contact.email} onChange={(e) => setSettings((s) => s ? ({ ...s, contact: { ...s.contact, email: e.target.value } }) : s)} className={inputClass} />
           </div>
+        )}
+
+        {activeTab === "seo" && (
+          <>
+            <div className="pb-4 border-b border-[#2a2d3a]">
+              <h2 className="text-[#e4ded7] font-semibold mb-1">Meta Tags</h2>
+              <p className="text-[#e4ded7]/40 text-xs">Google search-এ কি দেখাবে সেটা control করো</p>
+            </div>
+            <div>
+              <label className={labelClass}>Site Title</label>
+              <input
+                value={settings.seo.metaTitle}
+                onChange={(e) => setSettings((s) => s ? ({ ...s, seo: { ...s.seo, metaTitle: e.target.value } }) : s)}
+                placeholder="Henry Jobel — Frontend Engineer & Web Designer"
+                className={inputClass}
+              />
+              <p className={hintClass}>Google-এ প্রথমে এই title দেখাবে। ৬০ character-এর মধ্যে রাখো।</p>
+            </div>
+            <div>
+              <label className={labelClass}>Meta Description</label>
+              <textarea
+                rows={3}
+                value={settings.seo.metaDescription}
+                onChange={(e) => setSettings((s) => s ? ({ ...s, seo: { ...s.seo, metaDescription: e.target.value } }) : s)}
+                placeholder="Henry Jobel is a Frontend Engineer based in Dhaka, Bangladesh..."
+                className={inputClass}
+              />
+              <p className={hintClass}>Google search result-এ title-এর নিচে দেখাবে। ১৬০ character-এর মধ্যে রাখো।</p>
+            </div>
+            <div>
+              <label className={labelClass}>Keywords</label>
+              <textarea
+                rows={2}
+                value={settings.seo.keywords}
+                onChange={(e) => setSettings((s) => s ? ({ ...s, seo: { ...s.seo, keywords: e.target.value } }) : s)}
+                placeholder="frontend developer, React developer, web designer, Dhaka"
+                className={inputClass}
+              />
+              <p className={hintClass}>Comma দিয়ে আলাদা করো। যেমন: frontend developer, React, Next.js</p>
+            </div>
+            <div>
+              <label className={labelClass}>OG Image URL (Social Share Image)</label>
+              <input
+                value={settings.seo.ogImage}
+                onChange={(e) => setSettings((s) => s ? ({ ...s, seo: { ...s.seo, ogImage: e.target.value } }) : s)}
+                placeholder="https://..."
+                className={inputClass}
+              />
+              <p className={hintClass}>Facebook/LinkedIn-এ share করলে এই image দেখাবে। ১২০০×৬৩০ px হলে ভালো।</p>
+            </div>
+
+            <div className="pt-4 border-t border-[#2a2d3a]">
+              <h2 className="text-[#e4ded7] font-semibold mb-1">Google Tools</h2>
+              <p className="text-[#e4ded7]/40 text-xs">Google Analytics ও Search Console connect করো</p>
+            </div>
+            <div>
+              <label className={labelClass}>Google Analytics ID</label>
+              <input
+                value={settings.seo.googleAnalyticsId}
+                onChange={(e) => setSettings((s) => s ? ({ ...s, seo: { ...s.seo, googleAnalyticsId: e.target.value } }) : s)}
+                placeholder="G-XXXXXXXXXX"
+                className={inputClass}
+              />
+              <p className={hintClass}>Google Analytics 4 → Admin → Data Streams → Measurement ID</p>
+            </div>
+            <div>
+              <label className={labelClass}>Google Search Console Verification Code</label>
+              <input
+                value={settings.seo.googleVerification}
+                onChange={(e) => setSettings((s) => s ? ({ ...s, seo: { ...s.seo, googleVerification: e.target.value } }) : s)}
+                placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                className={inputClass}
+              />
+              <p className={hintClass}>Search Console → Add property → HTML tag → content=&quot;...&quot; এর ভেতরের code</p>
+            </div>
+          </>
         )}
       </div>
     </div>
