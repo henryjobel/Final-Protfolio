@@ -10,59 +10,68 @@ const syne = Syne({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const BASE_URL = "https://henryjobel.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Henry Jobel — Web Developer",
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: "Henry Jobel — Frontend Engineer & Web Designer",
+    template: "%s — Henry Jobel",
+  },
   description:
-    "Frontend Engineer and Web Designer, currently at Anayatechbd. Focused on interfaces and experiences, working remotely from Dhaka,Bangladesh.",
+    "Henry Jobel is a Frontend Engineer and Web Designer based in Dhaka, Bangladesh. Specializing in React, Next.js, and crafting high-converting websites for SaaS, Web3 & AI startups.",
   generator: "Next.js",
-  applicationName: "Henry Joy Saha",
+  applicationName: "Henry Jobel Portfolio",
+  authors: [{ name: "Henry Jobel", url: BASE_URL }],
+  creator: "Henry Jobel",
+  publisher: "Henry Jobel",
   keywords: [
-    "freelance",
-    "developer",
-    "freelance developer",
-    "frontend",
-    "react",
-    "frontend developer",
+    "Henry Jobel",
     "frontend engineer",
-    "creative",
-    "creative developer",
-    "creative engineer",
-    "tech",
-    "nigeria",
-    "software",
-    "software developer",
+    "web designer",
+    "frontend developer",
+    "React developer",
+    "Next.js developer",
+    "freelance developer",
+    "freelance frontend developer",
+    "UI UX developer",
+    "web developer Bangladesh",
+    "frontend developer Dhaka",
     "portfolio",
-    "frontend developer portfolio",
-    "creative developer portfolio",
+    "JavaScript developer",
+    "TypeScript developer",
+    "Tailwind CSS",
+    "SaaS website developer",
+    "landing page developer",
   ],
   colorScheme: "dark",
+  alternates: {
+    canonical: BASE_URL,
+  },
   openGraph: {
-    title: "Henry jobel — Frontend Engineer",
+    title: "Henry Jobel — Frontend Engineer & Web Designer",
     description:
-      "Frontend Engineer and Web Designer, currently at Anayatechbd. Focused on interfaces and experiences, working remotely from Dhaka,Bangladesh.",
-    url: "https://henryjobel.vercel.app",
-    siteName: "www.henryjobel.vercel.app",
+      "Henry Jobel is a Frontend Engineer and Web Designer based in Dhaka, Bangladesh. Specializing in React, Next.js, and crafting high-converting websites for SaaS, Web3 & AI startups.",
+    url: BASE_URL,
+    siteName: "Henry Jobel",
     images: [
       {
         url: "https://i.ibb.co/rxffGP8/henry-picture.png",
         width: 1200,
         height: 630,
-        alt: "Henry Jobel",
+        alt: "Henry Jobel — Frontend Engineer & Web Designer",
       },
     ],
-    locale: "en-US",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Henry Jobel — Frontend Engineer",
+    title: "Henry Jobel — Frontend Engineer & Web Designer",
     description:
-      "Frontend Engineer and Web Designer, currently at Anayatechbd. Focused on interfaces and experiences, working remotely from Dhaka,Bangladesh.",
-    creator: "Henry Jobel",
-    creatorId: "1243720976552144897",
-    images: [
-      "https://i.ibb.co/rxffGP8/henry-picture.png",
-    ],
+      "Henry Jobel is a Frontend Engineer and Web Designer based in Dhaka, Bangladesh. Specializing in React, Next.js, and high-converting websites.",
+    creator: "@jobelhenry__",
+    images: ["https://i.ibb.co/rxffGP8/henry-picture.png"],
   },
   robots: {
     index: true,
@@ -70,14 +79,49 @@ export const metadata: Metadata = {
     nocache: false,
     googleBot: {
       index: true,
-      follow: false,
-      noimageindex: true,
+      follow: true,
+      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
   category: "technology",
+  verification: {
+    google: "",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Henry Jobel",
+  url: BASE_URL,
+  image: "https://i.ibb.co/rxffGP8/henry-picture.png",
+  sameAs: [
+    "https://github.com/jobelhenry",
+    "https://www.linkedin.com/in/henryjoy",
+    "https://twitter.com/jobelhenry__",
+    "https://contra.com/henryjobel",
+  ],
+  jobTitle: "Frontend Engineer & Web Designer",
+  description:
+    "Frontend Engineer and Web Designer based in Dhaka, Bangladesh, specializing in React, Next.js, and high-converting websites for SaaS, Web3 & AI startups.",
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Framer Motion",
+    "UI/UX Design",
+    "Web Development",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dhaka",
+    addressCountry: "BD",
+  },
+  email: "henryjoy15@gmail.com",
 };
 
 type RootLayoutProps = {
@@ -87,6 +131,12 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className={`${syne.className} scroll-smooth scrollbar-thin scrollbar-track-[#0E1016] scrollbar-thumb-[#212531]`}
       >
