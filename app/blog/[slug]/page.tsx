@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import BlogContent from "./BlogContent";
 
+export const dynamic = "force-dynamic";
+
 type Props = {
   params: { slug: string };
 };
@@ -21,11 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: blog.image ? [{ url: blog.image }] : [],
     },
   };
-}
-
-export async function generateStaticParams() {
-  const blogs = await getBlogs();
-  return blogs.filter((b) => b.available).map((b) => ({ slug: b.slug }));
 }
 
 export default async function BlogPost({ params }: Props) {
