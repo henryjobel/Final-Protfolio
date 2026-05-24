@@ -1,6 +1,22 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
-import { createSupabaseClient } from "@/lib/supabase";
+import { connectDB } from "@/lib/mongodb";
+import BlogModel from "@/lib/models/Blog";
+
+function toJSON(doc: any) {
+  return {
+    id: doc._id.toString(),
+    slug: doc.slug,
+    title: doc.title,
+    excerpt: doc.excerpt,
+    content: doc.content,
+    image: doc.image,
+    date: doc.date,
+    tags: doc.tags,
+    available: doc.available,
+    createdAt: doc.createdAt?.toISOString() ?? "",
+  };
+}
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -8,19 +24,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   const { id } = req.query as { id: string };
-  const supabase = createSupabaseClient();
+  await connectDB();
 
   if (req.method === "GET") {
-    const { data, error } = await supabase.from("blogs").select("*").eq("id", id).single();
-    if (error) return res.status(404).json({ error: "Not found" });
-    return res.json({ ...data, createdAt: data.created_at });
+    const doc = await BlogModel.findById(id);
+    if (!doc) return res.status(404).json({ error: "Not found" });
+    return res.json(toJSON(doc));
   }
 
   if (req.method === "PUT") {
     const body = req.body;
-    const { data, error } = await supabase
-      .from("blogs")
-      .update({
+    const doc = await BlogModel.findByIdAndUpdate(
+      id,
+      {
         slug: body.slug,
         title: body.title,
         excerpt: body.excerpt,
@@ -29,17 +45,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         date: body.date,
         tags: body.tags,
         available: body.available,
-      })
-      .eq("id", id)
-      .select()
-      .single();
-    if (error) return res.status(500).json({ error: error.message });
-    return res.json({ ...data, createdAt: data.created_at });
+      },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ error: "Not found" });
+    return res.json(toJSON(doc));
   }
 
   if (req.method === "DELETE") {
-    const { error } = await supabase.from("blogs").delete().eq("id", id);
-    if (error) return res.status(500).json({ error: error.message });
+    await BlogModel.findByIdAndDelete(id);
     return res.json({ success: true });
   }
 

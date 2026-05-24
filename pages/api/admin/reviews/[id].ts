@@ -1,6 +1,18 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
-import { createSupabaseClient } from "@/lib/supabase";
+import { connectDB } from "@/lib/mongodb";
+import ReviewModel from "@/lib/models/Review";
+
+function toJSON(doc: any) {
+  return {
+    id: doc._id.toString(),
+    name: doc.name,
+    role: doc.role,
+    company: doc.company,
+    profileImg: doc.profileImg,
+    testimonial: doc.testimonial,
+  };
+}
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -8,35 +20,33 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   const { id } = req.query as { id: string };
-  const supabase = createSupabaseClient();
+  await connectDB();
 
   if (req.method === "GET") {
-    const { data, error } = await supabase.from("reviews").select("*").eq("id", id).single();
-    if (error) return res.status(404).json({ error: "Not found" });
-    return res.json({ ...data, profileImg: data.profile_img });
+    const doc = await ReviewModel.findById(id);
+    if (!doc) return res.status(404).json({ error: "Not found" });
+    return res.json(toJSON(doc));
   }
 
   if (req.method === "PUT") {
     const body = req.body;
-    const { data, error } = await supabase
-      .from("reviews")
-      .update({
+    const doc = await ReviewModel.findByIdAndUpdate(
+      id,
+      {
         name: body.name,
         role: body.role,
         company: body.company,
-        profile_img: body.profileImg,
+        profileImg: body.profileImg,
         testimonial: body.testimonial,
-      })
-      .eq("id", id)
-      .select()
-      .single();
-    if (error) return res.status(500).json({ error: error.message });
-    return res.json({ ...data, profileImg: data.profile_img });
+      },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ error: "Not found" });
+    return res.json(toJSON(doc));
   }
 
   if (req.method === "DELETE") {
-    const { error } = await supabase.from("reviews").delete().eq("id", id);
-    if (error) return res.status(500).json({ error: error.message });
+    await ReviewModel.findByIdAndDelete(id);
     return res.json({ success: true });
   }
 

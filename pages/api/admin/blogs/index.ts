@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
 import { getBlogs } from "@/lib/db";
-import { createSupabaseClient } from "@/lib/supabase";
-import { v4 as uuidv4 } from "uuid";
+import { connectDB } from "@/lib/mongodb";
+import BlogModel from "@/lib/models/Blog";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -15,8 +15,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === "POST") {
+    await connectDB();
     const body = req.body;
-    const supabase = createSupabaseClient();
 
     const slug =
       body.slug ||
@@ -25,8 +25,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "");
 
-    const newBlog = {
-      id: uuidv4(),
+    const doc = await BlogModel.create({
       slug,
       title: body.title,
       excerpt: body.excerpt || "",
@@ -39,17 +38,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           .toUpperCase(),
       tags: body.tags || [],
       available: body.available ?? true,
-      created_at: new Date().toISOString(),
-    };
+    });
 
-    const { data, error } = await supabase
-      .from("blogs")
-      .insert(newBlog)
-      .select()
-      .single();
-
-    if (error) return res.status(500).json({ error: error.message });
-    return res.status(201).json({ ...data, createdAt: data.created_at });
+    return res.status(201).json({
+      id: doc._id.toString(),
+      slug: doc.slug,
+      title: doc.title,
+      excerpt: doc.excerpt,
+      content: doc.content,
+      image: doc.image,
+      date: doc.date,
+      tags: doc.tags,
+      available: doc.available,
+      createdAt: (doc as any).createdAt?.toISOString() ?? "",
+    });
   }
 
   return res.status(405).end();

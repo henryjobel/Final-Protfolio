@@ -1,6 +1,21 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
-import { createSupabaseClient } from "@/lib/supabase";
+import { connectDB } from "@/lib/mongodb";
+import ProjectModel from "@/lib/models/Project";
+
+function toJSON(doc: any) {
+  return {
+    id: doc._id.toString(),
+    name: doc.name,
+    description: doc.description,
+    technologies: doc.technologies,
+    github: doc.github,
+    demo: doc.demo,
+    image: doc.image,
+    available: doc.available,
+    type: doc.type,
+  };
+}
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -8,28 +23,36 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   const { id } = req.query as { id: string };
-  const supabase = createSupabaseClient();
+  await connectDB();
 
   if (req.method === "GET") {
-    const { data, error } = await supabase.from("projects").select("*").eq("id", id).single();
-    if (error) return res.status(404).json({ error: "Not found" });
-    return res.json(data);
+    const doc = await ProjectModel.findById(id);
+    if (!doc) return res.status(404).json({ error: "Not found" });
+    return res.json(toJSON(doc));
   }
 
   if (req.method === "PUT") {
-    const { data, error } = await supabase
-      .from("projects")
-      .update({ ...req.body, id })
-      .eq("id", id)
-      .select()
-      .single();
-    if (error) return res.status(500).json({ error: error.message });
-    return res.json(data);
+    const body = req.body;
+    const doc = await ProjectModel.findByIdAndUpdate(
+      id,
+      {
+        name: body.name,
+        description: body.description,
+        technologies: body.technologies,
+        github: body.github,
+        demo: body.demo,
+        image: body.image,
+        available: body.available,
+        type: body.type,
+      },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ error: "Not found" });
+    return res.json(toJSON(doc));
   }
 
   if (req.method === "DELETE") {
-    const { error } = await supabase.from("projects").delete().eq("id", id);
-    if (error) return res.status(500).json({ error: error.message });
+    await ProjectModel.findByIdAndDelete(id);
     return res.json({ success: true });
   }
 

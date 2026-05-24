@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
 import { getProjects } from "@/lib/db";
-import { createSupabaseClient } from "@/lib/supabase";
-import { v4 as uuidv4 } from "uuid";
+import { connectDB } from "@/lib/mongodb";
+import ProjectModel from "@/lib/models/Project";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -15,11 +15,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === "POST") {
+    await connectDB();
     const body = req.body;
-    const supabase = createSupabaseClient();
-
-    const newProject = {
-      id: uuidv4(),
+    const doc = await ProjectModel.create({
       name: body.name,
       description: body.description || "",
       technologies: body.technologies || [],
@@ -28,16 +26,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       image: body.image || "",
       available: body.available ?? true,
       type: body.type || "dev",
-    };
-
-    const { data, error } = await supabase
-      .from("projects")
-      .insert(newProject)
-      .select()
-      .single();
-
-    if (error) return res.status(500).json({ error: error.message });
-    return res.status(201).json(data);
+    });
+    return res.status(201).json({
+      id: doc._id.toString(),
+      name: doc.name,
+      description: doc.description,
+      technologies: doc.technologies,
+      github: doc.github,
+      demo: doc.demo,
+      image: doc.image,
+      available: doc.available,
+      type: doc.type,
+    });
   }
 
   return res.status(405).end();

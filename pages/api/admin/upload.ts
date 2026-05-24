@@ -1,12 +1,17 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
 import formidable from "formidable";
-import fs from "fs";
-import { createSupabaseClient } from "@/lib/supabase";
+import { v2 as cloudinary } from "cloudinary";
 
 export const config = {
   api: { bodyParser: false },
 };
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") return res.status(405).end();
@@ -14,10 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(401).json({ error: "Unauthorized" });
   }
 
-  const form = formidable({
-    keepExtensions: true,
-    maxFileSize: 10 * 1024 * 1024,
-  });
+  const form = formidable({ keepExtensions: true, maxFileSize: 10 * 1024 * 1024 });
 
   return new Promise((resolve) => {
     form.parse(req, async (err, _fields, files) => {
@@ -35,24 +37,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
 
       try {
-        const fileBuffer = fs.readFileSync(file.filepath);
-        const filename = `${Date.now()}-${file.originalFilename ?? "upload"}`;
-        const mimetype = file.mimetype ?? "application/octet-stream";
-
-        const supabase = createSupabaseClient();
-        const { error: uploadError } = await supabase.storage
-          .from("uploads")
-          .upload(filename, fileBuffer, { contentType: mimetype, upsert: false });
-
-        fs.unlinkSync(file.filepath);
-
-        if (uploadError) {
-          res.status(500).json({ error: uploadError.message });
-          return resolve(undefined);
-        }
-
-        const { data } = supabase.storage.from("uploads").getPublicUrl(filename);
-        res.json({ url: data.publicUrl });
+        const result = await cloudinary.uploader.upload(file.filepath, {
+          folder: "portfolio",
+          resource_type: "image",
+        });
+        res.json({ url: result.secure_url });
         resolve(undefined);
       } catch (e: any) {
         res.status(500).json({ error: e.message });

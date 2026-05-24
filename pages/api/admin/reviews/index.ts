@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isAdminRequest } from "@/lib/apiAuth";
 import { getReviews } from "@/lib/db";
-import { createSupabaseClient } from "@/lib/supabase";
-import { v4 as uuidv4 } from "uuid";
+import { connectDB } from "@/lib/mongodb";
+import ReviewModel from "@/lib/models/Review";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!(await isAdminRequest(req))) {
@@ -15,26 +15,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === "POST") {
+    await connectDB();
     const body = req.body;
-    const supabase = createSupabaseClient();
-
-    const newReview = {
-      id: uuidv4(),
+    const doc = await ReviewModel.create({
       name: body.name,
       role: body.role || "",
       company: body.company || "",
-      profile_img: body.profileImg || "",
+      profileImg: body.profileImg || "",
       testimonial: body.testimonial || "",
-    };
-
-    const { data, error } = await supabase
-      .from("reviews")
-      .insert(newReview)
-      .select()
-      .single();
-
-    if (error) return res.status(500).json({ error: error.message });
-    return res.status(201).json({ ...data, profileImg: data.profile_img });
+    });
+    return res.status(201).json({
+      id: doc._id.toString(),
+      name: doc.name,
+      role: doc.role,
+      company: doc.company,
+      profileImg: doc.profileImg,
+      testimonial: doc.testimonial,
+    });
   }
 
   return res.status(405).end();
