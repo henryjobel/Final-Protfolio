@@ -11,7 +11,6 @@ const ReviewSchema = new Schema(
   { timestamps: true }
 );
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let ReviewModel: any;
 if (mongoose.models["Review"]) {
   ReviewModel = mongoose.models["Review"];

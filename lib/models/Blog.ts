@@ -14,7 +14,6 @@ const BlogSchema = new Schema(
   { timestamps: true }
 );
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let BlogModel: any;
 if (mongoose.models["Blog"]) {
   BlogModel = mongoose.models["Blog"];

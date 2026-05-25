@@ -14,8 +14,6 @@ const ProjectSchema = new Schema(
   { timestamps: true }
 );
 
-// ts-ignore needed due to Mongoose 9 deep type inference
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let ProjectModel: any;
 if (mongoose.models["Project"]) {
   ProjectModel = mongoose.models["Project"];

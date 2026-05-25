@@ -4,7 +4,6 @@ const SettingsSchema = new Schema({
   data: { type: Schema.Types.Mixed, required: true },
 });
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let SettingsModel: any;
 if (mongoose.models["Settings"]) {
   SettingsModel = mongoose.models["Settings"];

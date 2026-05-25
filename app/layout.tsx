@@ -1,15 +1,20 @@
 import "./globals.css";
 import { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Syne } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import { getSettings } from "@/lib/db";
 
-const syne = Syne({
-  subsets: ["latin"],
+const syne = localFont({
+  src: [
+    { path: "./fonts/syne/Syne-Regular.ttf",   weight: "400" },
+    { path: "./fonts/syne/Syne-Medium.ttf",    weight: "500" },
+    { path: "./fonts/syne/Syne-SemiBold.ttf",  weight: "600" },
+    { path: "./fonts/syne/Syne-Bold.ttf",      weight: "700" },
+    { path: "./fonts/syne/Syne-ExtraBold.ttf", weight: "800" },
+  ],
   display: "block",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 const BASE_URL = "https://henryjobel.vercel.app";
