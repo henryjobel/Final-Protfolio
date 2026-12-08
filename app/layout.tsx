@@ -18,6 +18,7 @@ const syne = localFont({
 });
 
 const BASE_URL = "https://henryjobel.vercel.app";
+const GOOGLE_SITE_VERIFICATION = "EkgHXVw6zx_Dhk0DRH88KOKgOS0O9hUcokzBGOU2D4E";
 
 const defaultSeo = {
   metaTitle: "Henry Jobel — Frontend Engineer & Web Designer",
@@ -50,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
     colorScheme: "dark",
     alternates: { canonical: BASE_URL },
     verification: {
-      google: seo.googleVerification || undefined,
+      google: seo.googleVerification || GOOGLE_SITE_VERIFICATION,
     },
     openGraph: {
       title: seo.metaTitle,
