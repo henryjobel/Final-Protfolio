@@ -13,12 +13,18 @@
     "react-dom": "^19.0.0",
     "react-markdown": "^10.0.0",
     "remark-gfm": "^4.0.0",
-    "mongoose": "^8.0.0"
+    "mongoose": "^8.0.0",
+    "jose": "^6.0.0",
+    "cookie": "^1.0.0",
+    "formidable": "^3.5.0",
+    "cloudinary": "^2.0.0"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "@types/react-dom": "^19.0.0",
+    "@types/cookie": "^0.6.0",
+    "@types/formidable": "^3.4.0"
   }
 }
