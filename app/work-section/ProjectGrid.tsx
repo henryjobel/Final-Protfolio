@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import ProjectCard from "./ProjectCard";
+import localProjects from "../../data/projects.json";
 
 type Project = {
   id: string;
@@ -15,21 +16,33 @@ type Project = {
 };
 
 const ProjectGrid = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
+  const [projects, setProjects] = useState<Project[]>(localProjects as Project[]);
 
   useEffect(() => {
     fetch("/api/projects")
-      .then((r) => r.json())
-      .then((data) => setProjects(Array.isArray(data) ? data : []));
+      .then((r) => {
+        if (!r.ok) throw new Error("Could not load projects");
+        return r.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setProjects(data);
+      })
+      .catch(() => {});
   }, []);
+
+  const mobileApps = new Set(["Praktika", "Bitemind", "Classly", "Lingofy", "Prizo", "Scooter"]);
+  const orderedProjects = [
+    ...projects.filter((project) => mobileApps.has(project.name)),
+    ...projects.filter((project) => !mobileApps.has(project.name)),
+  ];
 
   return (
     <div className="relative w-[90%] max-w-[1200px] pb-[18vh]">
-      {projects.map((project, index) => (
+      {orderedProjects.map((project, index) => (
         <ProjectCard
           key={project.id}
           index={index}
-          total={projects.length}
+          total={orderedProjects.length}
           name={project.name}
           description={project.description}
           technologies={project.technologies}
@@ -37,6 +50,7 @@ const ProjectGrid = () => {
           demo={project.demo}
           image={project.image}
           available={project.available}
+          type={project.type}
         />
       ))}
     </div>

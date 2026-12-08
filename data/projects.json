@@ -1,76 +1,33 @@
 [
-  {
-    "id": "1",
-    "name": "EdenClothing",
-    "description": "Portfolio website for Michael Odunsi, an experienced UI/UX designer crafting unique, user-friendly products and web experiences for Web3 founders and projects.",
-    "technologies": [
-      "Wordpress",
-      "Woocommerce",
-      "Elementor"
-    ],
-    "github": "https://edenclothing.in",
-    "demo": "https://edenclothing.in",
-    "image": "/projects/odunsi.png",
-    "available": true,
-    "type": "dev"
-  },
-  {
-    "id": "2",
-    "name": "Tourm",
-    "description": "This is a website for a Fintech Startup to showcase their innovative solutions tailored to meet the evolving needs of their clients.",
-    "technologies": [
-      "HTML",
-      "CSS",
-      "JS"
-    ],
-    "github": "https://github.com",
-    "demo": "https://henryjobel.github.io/Tourm/home-travel.html",
-    "image": "/projects/interlock-flip.png",
-    "available": true,
-    "type": "dev"
-  },
-  {
-    "id": "3",
-    "name": "Ujjibon",
-    "description": "Built specifically for an AI startup, this website lets them present cutting-edge AI data processing solutions tailored to their customers needs.",
-    "technologies": [
-      "WordPress",
-      "Elementor"
-    ],
-    "github": "#",
-    "demo": "https://ujjibon.org",
-    "image": "/projects/propellent-new-flip.png",
-    "available": true,
-    "type": "dev"
-  },
-  {
-    "id": "4",
-    "name": "Propellent",
-    "description": "A website built for a software startup and small business, to showcase their services and mark their online presence.",
-    "technologies": [
-      "React",
-      "Tailwind CSS",
-      "Framer Motion"
-    ],
-    "github": "https://github.com/henryjobel/propellent",
-    "demo": "https://propellent-37sbod3x5-henryjobels-projects.vercel.app",
-    "image": "/projects/propellent-new-flip.png",
-    "available": true,
-    "type": "dev"
-  },
-  {
-    "id": "5",
-    "name": "Anayatechbd",
-    "description": "Flixify lets you seamlessly explore movies and TV series, add bookmarks, and search across all pages. It offers user authentication along with a theme switch.",
-    "technologies": [
-      "PHP",
-      "Laravel",
-      "Mysql"
-    ],
-    "github": "https://github.com/henryjobel",
-    "demo": "https://anayatechbd.com",
-    "image": "/projects/skywatch-flip.png",
-    "available": true,
-    "type": "dev"
-  }
+  {"id":"1","name":"EdenClothing","description":"Portfolio website for a UI/UX designer crafting unique, user-friendly products and web experiences.","technologies":["Wordpress","Woocommerce","Elementor"],"github":"https://edenclothing.in","demo":"https://edenclothing.in","image":"/projects/odunsi.png","available":true,"type":"dev"},
+  {"id":"2","name":"Tourm","description":"A travel and tourism website for destinations, tours and holiday experiences.","technologies":["HTML","CSS","JavaScript"],"github":"","demo":"https://henryjobel.github.io/Tourm/home-travel.html","image":"/projects/interlock-flip.png","available":true,"type":"dev"},
+  {"id":"3","name":"Ujjibon","description":"A modern website for an AI startup presenting data processing solutions.","technologies":["WordPress","Elementor"],"github":"","demo":"https://ujjibon.org","image":"/projects/propellent-new-flip.png","available":true,"type":"dev"},
+  {"id":"4","name":"Propellent","description":"A polished marketing website for a software startup and small business.","technologies":["React","Tailwind CSS","Framer Motion"],"github":"https://github.com/henryjobel/propellent","demo":"https://propellent-37sbod3x5-henryjobels-projects.vercel.app","image":"/projects/propellent-new-flip.png","available":true,"type":"dev"},
+  {"id":"5","name":"Anayatechbd","description":"A business website focused on clear content, responsive layouts and online presence.","technologies":["PHP","Laravel","MySQL"],"github":"https://github.com/henryjobel","demo":"https://anayatechbd.com","image":"/projects/skywatch-flip.png","available":true,"type":"dev"},
+  {"id":"6","name":"Doctor Appointment System","description":"A doctor CMS and appointment platform for clinics, chamber schedules, patient requests and booking workflows.","technologies":["React","Next.js","CMS","MongoDB"],"github":"","demo":"","image":"/projects/doctor-appointment-system.png","available":true,"type":"dev"},
+  {"id":"7","name":"HET HRM","description":"A multi-company HR system for employees, attendance, leave, payroll, recruitment and workforce analytics.","technologies":["React","Next.js","Dashboard UI","TypeScript"],"github":"","demo":"","image":"/projects/het-hrm-workforce.png","available":true,"type":"dev"},
+  {"id":"8","name":"Mauviel1830","description":"A luxury cookware e-commerce experience for premium collections, product browsing and shopping journeys.","technologies":["E-commerce","UI/UX","Responsive Design"],"github":"","demo":"https://mauvielcookware.com/","image":"/projects/mauviel1830.png","available":true,"type":"dev"},
+  {"id":"9","name":"ZenHost","description":"An AI hospitality management platform for rental hosts with guest messaging, pricing, calendar and team operations.","technologies":["React","AI UX","SaaS","Responsive Design"],"github":"","demo":"https://zenhost.com/","image":"/projects/zenhost.png","available":true,"type":"dev"},
+  {"id":"10","name":"Elora Care","description":"A baby-care e-commerce website for premium essentials and accessories.","technologies":["E-commerce","UI/UX","Responsive Design"],"github":"","demo":"https://eloracarebd.com/","image":"/projects/elora-care.png","available":true,"type":"dev"},
+  {"id":"11","name":"HT Real Food","description":"An organic food e-commerce platform for groceries, dry foods, honey, nuts, spices and essentials.","technologies":["E-commerce","WordPress","Responsive Design"],"github":"","demo":"https://htrealfood.com/","image":"/projects/ht-real-food.png","available":true,"type":"dev"},
+  {"id":"12","name":"Sobar Bazar BD","description":"A multi-vendor marketplace where users can buy and sell products across multiple categories.","technologies":["Multi-vendor E-commerce","Payment Integration","Analytics"],"github":"","demo":"https://sobarbazarbd.com/","image":"/projects/sobar-bazar-bd.png","available":true,"type":"dev"},
+  {"id":"13","name":"NIBIR Interior & Consultancy","description":"An interior design portfolio showcasing living spaces, architectural concepts and signature projects.","technologies":["UI/UX","Portfolio Design","Responsive Design"],"github":"","demo":"https://nibirinteriorconsultant.com/","image":"/projects/nibir-interior.png","available":true,"type":"design"},
+  {"id":"14","name":"Arcovia Studio","description":"An interior design studio website featuring residential styling, projects and consultation booking.","technologies":["UI/UX","Branding","Responsive Design"],"github":"","demo":"https://arcoviastudio.com/","image":"/projects/arcovia-studio.png","available":true,"type":"design"},
+  {"id":"15","name":"HET PMS","description":"A real estate and construction ERP for project management, accounts, inventory, billing, HRM and property operations.","technologies":["ERP","Dashboard UI","Project Management","Accounting"],"github":"","demo":"","image":"/projects/het-pms.png","available":true,"type":"dev"},
+  {"id":"16","name":"Metro Voyage","description":"A travel, tours and holiday packages platform with destinations, booking flows, blogs and reviews.","technologies":["Travel Platform","Booking UX","Responsive Design"],"github":"","demo":"https://metro.voyage/","image":"/projects/metro-voyage.png","available":true,"type":"dev"},
+  {"id":"17","name":"HETDCL","description":"A corporate real estate and construction website showcasing projects, services and property offerings.","technologies":["Corporate Website","Real Estate","Property Search"],"github":"","demo":"https://hetdcl.com/","image":"/projects/hetdcl.png","available":true,"type":"dev"},
+  {"id":"18","name":"Doorado","description":"A clean website for a custom steel door manufacturer showcasing products, craftsmanship and projects.","technologies":["Product Website","UI/UX","Responsive Design"],"github":"","demo":"https://doorado.nl/","image":"/projects/doorado.png","available":true,"type":"dev"},
+  {"id":"19","name":"PAWS","description":"An animal welfare website for adoption, wildlife rescue, volunteering, donations and community support.","technologies":["Nonprofit Website","UX Design","Responsive Design"],"github":"","demo":"https://www.paws.org/","image":"/projects/paws-animal-welfare.png","available":true,"type":"dev"},
+  {"id":"20","name":"Ferro Works","description":"An industrial website for steel construction, custom metalwork and complete project execution.","technologies":["Industrial Branding","Lead Generation","Responsive Design"],"github":"","demo":"http://ferro.works/","image":"/projects/ferro-works.png","available":true,"type":"dev"},
+  {"id":"21","name":"North South Group","description":"A real estate and corporate website focused on projects, brand presentation and investor communication.","technologies":["Corporate Website","Real Estate","Lead Generation"],"github":"","demo":"https://northsouthgroup.com/","image":"/projects/north-south-group.png","available":true,"type":"dev"},
+  {"id":"22","name":"Titanic Bay","description":"A luxury hotel and resort website presenting accommodations, amenities, events and booking experiences.","technologies":["Hospitality","Luxury UI","Booking UX"],"github":"","demo":"https://www.titanicbay.com/","image":"/projects/titanic-bay.png","available":true,"type":"dev"},
+  {"id":"23","name":"Kozy Fashion","description":"A modern socks e-commerce website with product discovery, collections and customer reviews.","technologies":["E-commerce","Product UI","Responsive Design"],"github":"","demo":"https://kozyfashion.com/","image":"/projects/kozy-fashion.png","available":true,"type":"dev"},
+  {"id":"24","name":"STRIVE","description":"A premium growth systems website for modern companies with conversion-focused positioning and smooth interactions.","technologies":["Landing Page","Motion Design","UI/UX"],"github":"","demo":"https://strive-consultings.com/","image":"/projects/strive-growth-systems.png","available":true,"type":"design"},
+  {"id":"25","name":"Rayshani","description":"A beauty e-commerce platform focused on intuitive navigation, self-care products and seamless shopping.","technologies":["E-commerce","UI/UX","Frontend Development"],"github":"","demo":"","image":"/projects/rayshani-beauty.png","available":true,"type":"dev"},
+  {"id":"26","name":"Praktika","description":"Praktika turns a structured learning journey into an encouraging mobile experience with clear progress, course discovery, and friendly visual feedback.","technologies":["Mobile UI/UX","Product Design","Design System","iOS & Android"],"github":"","demo":"","image":"/projects/prakti-mobile-app.png","available":true,"type":"design"},
+  {"id":"27","name":"Bitemind","description":"Bitemind pairs a gentle character-led visual identity with simple emotional check-ins and supportive reflections that feel easy to use every day.","technologies":["Mobile UI/UX","Interaction Design","Prototyping","Design System"],"github":"","demo":"","image":"/projects/bitemind-mobile-app.png","available":true,"type":"design"},
+  {"id":"28","name":"Classly","description":"Classly brings announcements, class stories, schedules, and family communication into one colorful and easy-to-scan mobile hub.","technologies":["Mobile UI/UX","Information Architecture","Product Design","iOS & Android"],"github":"","demo":"","image":"/projects/classly-mobile-app.png","available":true,"type":"design"},
+  {"id":"29","name":"Lingofy","description":"Lingofy uses a colorful world map, collectible progress moments, and friendly characters to turn language practice into a motivating daily habit.","technologies":["Mobile UI/UX","Gamification","Product Design","Prototyping"],"github":"","demo":"","image":"/projects/lingofy-mobile-app.png","available":true,"type":"design"},
+  {"id":"30","name":"Prizo","description":"Prizo makes grocery shopping easier with clear categories, product search, daily deals, and a compact mobile-first shopping flow.","technologies":["Mobile UI/UX","E-commerce UX","Product Design","Design System"],"github":"","demo":"","image":"/projects/prizo-mobile-app.png","available":true,"type":"design"},
+  {"id":"31","name":"Scooter","description":"Scooter combines live ride status, route guidance, and simple trip controls in an interface designed to stay readable while moving through the city.","technologies":["Mobile UI/UX","Maps UX","Product Design","iOS & Android"],"github":"","demo":"","image":"/projects/scooter-mobile-app.png","available":true,"type":"design"}
 ]

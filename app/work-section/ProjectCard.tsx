@@ -15,6 +15,7 @@ type ProjectCardProps = {
   demo: string;
   image: string;
   available: boolean;
+  type: string;
 };
 
 const ProjectCard = ({
@@ -27,6 +28,7 @@ const ProjectCard = ({
   demo,
   image,
   available,
+  type,
 }: ProjectCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -58,7 +60,7 @@ const ProjectCard = ({
             <div className="flex items-center gap-3">
               {available ? (
                 <>
-                  <Link
+                  {github && <Link
                     href={github}
                     target="_blank"
                     className="grid h-10 w-10 place-items-center rounded-full bg-[var(--pf-text)] text-[var(--pf-bg)] transition hover:scale-105 md:h-11 md:w-11"
@@ -70,8 +72,8 @@ const ProjectCard = ({
                     data-blobity-magnetic="true"
                   >
                     <FontAwesomeIcon icon={faGithub} className="text-[18px]" />
-                  </Link>
-                  <Link
+                  </Link>}
+                  {demo && <Link
                     href={demo}
                     target="_blank"
                     className="grid h-10 w-10 place-items-center rounded-full border border-[var(--pf-line)] bg-[var(--pf-bg-soft)] text-[var(--pf-text)] transition hover:scale-105 md:h-11 md:w-11"
@@ -83,7 +85,7 @@ const ProjectCard = ({
                     data-blobity-magnetic="true"
                   >
                     <FontAwesomeIcon icon={faLink} className="text-[17px]" />
-                  </Link>
+                  </Link>}
                 </>
               ) : (
                 <span className="portfolio-chip rounded-full px-4 py-2 font-sans text-[12px] font-semibold tracking-[0.04em]">
@@ -134,7 +136,7 @@ const ProjectCard = ({
         }`}
       >
         <div className="bg-[var(--pf-surface)]/80 absolute left-5 top-5 z-10 rounded-full border border-[var(--pf-line)] px-3 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--pf-muted)] backdrop-blur">
-          Web Development
+          {type === "design" ? "Product Design" : "Web Development"}
         </div>
         <div className="pointer-events-none absolute right-5 top-5 font-sans text-[13px] font-medium text-[var(--pf-muted)]">
           0{index + 1} / 0{total}

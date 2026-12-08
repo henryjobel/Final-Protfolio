@@ -19,7 +19,7 @@
     "@types/formidable": "^3.5.1",
     "@vercel/analytics": "^0.1.11",
     "blobity": "^0.2.3",
-    "cloudinary": "^2.10.0",
+    "cloudinary": "^2.11.0",
     "cookie": "^1.1.1",
     "eslint": "8.35.0",
     "eslint-config-next": "13.2.3",
