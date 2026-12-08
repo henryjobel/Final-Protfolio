@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/admin/
 
-Sitemap: https://henryjobel.vercel.app/sitemap.xml
+Sitemap: https://www.jobelhenry.com/sitemap.xml

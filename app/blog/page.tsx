@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Blog — Henry Jobel",
   description: "Articles and thoughts on frontend development, design, and technology.",
+  alternates: { canonical: "https://www.jobelhenry.com/blog" },
+  openGraph: { url: "https://www.jobelhenry.com/blog" },
 };
 
 export default async function BlogPage() {

@@ -17,7 +17,7 @@ const syne = localFont({
   display: "block",
 });
 
-const BASE_URL = "https://henryjobel.vercel.app";
+const BASE_URL = "https://www.jobelhenry.com";
 const GOOGLE_SITE_VERIFICATION = "EkgHXVw6zx_Dhk0DRH88KOKgOS0O9hUcokzBGOU2D4E";
 
 const defaultSeo = {
