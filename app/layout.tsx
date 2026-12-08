@@ -1,150 +1,33 @@
-import "./globals.css";
-import { ReactNode } from "react";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/react";
-import Script from "next/script";
-import { getSettings } from "@/lib/db";
+import "./globals.css";
 
-const syne = localFont({
-  src: [
-    { path: "./fonts/syne/Syne-Regular.ttf",   weight: "400" },
-    { path: "./fonts/syne/Syne-Medium.ttf",    weight: "500" },
-    { path: "./fonts/syne/Syne-SemiBold.ttf",  weight: "600" },
-    { path: "./fonts/syne/Syne-Bold.ttf",      weight: "700" },
-    { path: "./fonts/syne/Syne-ExtraBold.ttf", weight: "800" },
-  ],
-  display: "block",
-});
-
-const BASE_URL = "https://henryjobel.vercel.app";
-
-const defaultSeo = {
-  metaTitle: "Henry Jobel — Frontend Engineer & Web Designer",
-  metaDescription:
-    "Henry Jobel is a Frontend Engineer and Web Designer based in Dhaka, Bangladesh. Specializing in React, Next.js, and crafting high-converting websites for SaaS, Web3 & AI startups.",
-  keywords:
-    "Henry Jobel, frontend engineer, web designer, React developer, Next.js developer, freelance frontend developer, web developer Bangladesh, frontend developer Dhaka",
-  ogImage: "https://i.ibb.co/rxffGP8/henry-picture.png",
-  googleAnalyticsId: "",
-  googleVerification: "",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://jobelhenry.com"),
+  title: { default: "Jobel Henry — Full Stack Developer | SaaS, Web Apps & Websites", template: "%s | Jobel Henry" },
+  description: "Jobel Henry (Henry Joy Saha) is a full stack developer with 7+ years of experience building SaaS MVPs, web apps, dashboards and business websites with React, Next.js, Node.js and WordPress for startups and businesses worldwide.",
+  keywords: ["Jobel Henry","full stack developer","Next.js developer","React developer","SaaS MVP development","web app development","WordPress developer"],
+  authors: [{ name: "Jobel Henry", url: "https://jobelhenry.com" }],
+  alternates: { canonical: "https://jobelhenry.com" },
+  openGraph: { title: "Jobel Henry — Full Stack Developer", description: "I build SaaS MVPs, web apps and websites for startups and businesses worldwide.", url: "https://jobelhenry.com", siteName: "Jobel Henry", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image", title: "Jobel Henry — Full Stack Developer", description: "SaaS MVPs, web apps and websites with React, Next.js and Node.js." },
+  robots: { index: true, follow: true },
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSettings().catch(() => null);
-  const seo = { ...defaultSeo, ...(settings?.seo ?? {}) };
-
-  return {
-    metadataBase: new URL(BASE_URL),
-    title: {
-      default: seo.metaTitle,
-      template: `%s — Henry Jobel`,
-    },
-    description: seo.metaDescription,
-    generator: "Next.js",
-    applicationName: "Henry Jobel Portfolio",
-    authors: [{ name: "Henry Jobel", url: BASE_URL }],
-    creator: "Henry Jobel",
-    publisher: "Henry Jobel",
-    keywords: seo.keywords.split(",").map((k) => k.trim()).filter(Boolean),
-    colorScheme: "dark",
-    alternates: { canonical: BASE_URL },
-    verification: {
-      google: seo.googleVerification || undefined,
-    },
-    openGraph: {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      url: BASE_URL,
-      siteName: "Henry Jobel",
-      images: [{ url: seo.ogImage, width: 1200, height: 630, alt: "Henry Jobel" }],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      creator: "@jobelhenry__",
-      images: [seo.ogImage],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        noimageindex: false,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    category: "technology",
-  };
-}
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Henry Jobel",
-  url: BASE_URL,
-  image: "https://i.ibb.co/rxffGP8/henry-picture.png",
-  sameAs: [
-    "https://github.com/jobelhenry",
-    "https://www.linkedin.com/in/henryjoy",
-    "https://twitter.com/jobelhenry__",
-    "https://contra.com/henryjobel",
-  ],
-  jobTitle: "Frontend Engineer & Web Designer",
-  description:
-    "Frontend Engineer and Web Designer based in Dhaka, Bangladesh, specializing in React, Next.js, and high-converting websites.",
-  knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "UI/UX Design"],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Dhaka",
-    addressCountry: "BD",
-  },
-  email: "henryjoy15@gmail.com",
+const personSchema = {
+  "@context": "https://schema.org", "@type": "Person", name: "Jobel Henry", alternateName: "Henry Joy Saha",
+  url: "https://jobelhenry.com", email: "mailto:jhobelsaha@gmail.com", jobTitle: "Full Stack Developer",
+  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
+  worksFor: [{ "@type": "Organization", name: "Moonu Tech Solution", url: "https://www.moonutechsolution.com" }],
+  sameAs: ["https://www.facebook.com/jobelhenryy/","https://www.fiverr.com/henryjobel","https://www.moonutechsolution.com","https://www.linkedin.com/in/henryjoy","https://github.com/henryjobel"],
+  knowsAbout: ["React","Next.js","Node.js","WordPress","WooCommerce","Shopify","Laravel","React Native","SaaS development"],
 };
 
-type RootLayoutProps = {
-  children: ReactNode;
-};
-
-export default async function RootLayout({ children }: RootLayoutProps) {
-  const settings = await getSettings().catch(() => null);
-  const gaId = settings?.seo?.googleAnalyticsId || "";
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {gaId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}');
-              `}
-            </Script>
-          </>
-        )}
-      </head>
-      <body
-        className={`${syne.className} scroll-smooth scrollbar-thin scrollbar-track-[#0E1016] scrollbar-thumb-[#212531]`}
-      >
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         {children}
-        <Analytics />
       </body>
     </html>
   );
