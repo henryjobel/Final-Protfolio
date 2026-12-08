@@ -1,18 +1,4 @@
-const BASE_URL = "https://henryjobel.vercel.app";
-
-export default function sitemap() {
-  return [
-    {
-      url: BASE_URL,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/blog`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-  ];
+import type { MetadataRoute } from "next";
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: "https://jobelhenry.com", lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
 }
