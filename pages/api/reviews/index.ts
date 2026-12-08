@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getReviews } from "@/lib/db";
+import { getPublicReviews } from "@/lib/publicContent";
 
 export default async function handler(_req: NextApiRequest, res: NextApiResponse) {
-  const reviews = await getReviews();
+  const reviews = await getPublicReviews();
   return res.json(reviews);
 }

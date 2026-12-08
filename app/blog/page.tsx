@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBlogs } from "@/lib/db";
+import { getPublicBlogs } from "@/lib/publicContent";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const blogs = (await getBlogs())
+  const blogs = (await getPublicBlogs())
     .filter((b) => b.available)
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 

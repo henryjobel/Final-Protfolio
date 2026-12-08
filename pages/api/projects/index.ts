@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getProjects } from "@/lib/db";
+import { getPublicProjects } from "@/lib/publicContent";
 
 export default async function handler(_req: NextApiRequest, res: NextApiResponse) {
-  const projects = await getProjects();
+  const projects = await getPublicProjects();
   return res.json(projects.filter((p) => p.available));
 }

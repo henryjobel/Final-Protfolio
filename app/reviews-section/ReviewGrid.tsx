@@ -7,6 +7,7 @@ import AnimatedBody from "../animations/AnimatedBody";
 import { motion } from "framer-motion";
 import hireMe from "../../public/hiremeoncontra-dark.webp";
 import Image from "next/image";
+import localReviews from "../../data/reviews.json";
 
 type Review = {
   id: string;
@@ -18,12 +19,18 @@ type Review = {
 };
 
 const Reviews = () => {
-  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviews, setReviews] = useState<Review[]>(localReviews as Review[]);
 
   useEffect(() => {
     fetch("/api/reviews")
-      .then((r) => r.json())
-      .then((data) => setReviews(Array.isArray(data) ? data : []));
+      .then((r) => {
+        if (!r.ok) throw new Error("Could not load reviews");
+        return r.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setReviews(data);
+      })
+      .catch(() => {});
   }, []);
 
   return (

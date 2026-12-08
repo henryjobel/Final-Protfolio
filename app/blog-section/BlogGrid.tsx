@@ -5,6 +5,7 @@ import AnimatedWords2 from "../animations/AnimatedWords2";
 import { monaSans } from "../fonts/monaSans";
 import AnimatedBody from "../animations/AnimatedBody";
 import Link from "next/link";
+import localBlogs from "../../data/blogs.json";
 
 type Blog = {
   id: string;
@@ -16,12 +17,18 @@ type Blog = {
 };
 
 const Blog = () => {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [blogs, setBlogs] = useState<Blog[]>(localBlogs.filter((blog) => blog.available) as Blog[]);
 
   useEffect(() => {
     fetch("/api/blogs")
-      .then((r) => r.json())
-      .then((data) => setBlogs(Array.isArray(data) ? data : []));
+      .then((r) => {
+        if (!r.ok) throw new Error("Could not load blogs");
+        return r.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setBlogs(data);
+      })
+      .catch(() => {});
   }, []);
 
   return (

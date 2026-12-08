@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBlogs } from "@/lib/db";
+import { getPublicBlogs } from "@/lib/publicContent";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import BlogContent from "./BlogContent";
@@ -11,7 +11,7 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const blogs = await getBlogs();
+  const blogs = await getPublicBlogs();
   const blog = blogs.find((b) => b.slug === params.slug && b.available);
   if (!blog) return { title: "Post Not Found" };
   return {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPost({ params }: Props) {
-  const blogs = await getBlogs();
+  const blogs = await getPublicBlogs();
   const blog = blogs.find((b) => b.slug === params.slug && b.available);
   if (!blog) notFound();
 
